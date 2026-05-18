@@ -409,6 +409,53 @@
             font-weight: 400;
         }
 
+        .quote-form {
+            max-width: 720px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .quote-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .quote-form input,
+        .quote-form textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid rgba(248, 246, 241, 0.25);
+            background: rgba(248, 246, 241, 0.08);
+            color: var(--cream);
+            font-family: 'Newsreader', serif;
+            font-size: 1rem;
+        }
+
+        .quote-form input::placeholder,
+        .quote-form textarea::placeholder {
+            color: rgba(248, 246, 241, 0.6);
+        }
+
+        .quote-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .quote-form .cta-button {
+            border: 0;
+            cursor: pointer;
+            justify-self: start;
+        }
+
+        .form-note {
+            color: rgba(248, 246, 241, 0.7);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
         .footer-content {
             max-width: 1400px;
             margin: 0 auto;
@@ -506,6 +553,10 @@
             .why-us-grid {
                 grid-template-columns: 1fr;
             }
+
+            .quote-form-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -595,7 +646,23 @@
     <footer id="contact">
         <div class="footer-cta">
             <h2>Ready to get your yard under control?</h2>
-            <a href="#quote" class="cta-button">Get My Free Quote</a>
+            <form id="quote-form" name="quote-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="quote-form">
+                <input type="hidden" name="form-name" value="quote-request">
+                <p hidden>
+                    <label>Don’t fill this out if you're human: <input name="bot-field"></label>
+                </p>
+                <div class="quote-form-grid">
+                    <input type="text" name="name" placeholder="Full name" required>
+                    <input type="tel" name="phone" placeholder="Phone number" required>
+                </div>
+                <div class="quote-form-grid">
+                    <input type="email" name="email" placeholder="Email address" required>
+                    <input type="text" name="service-area" placeholder="Neighborhood / ZIP" required>
+                </div>
+                <textarea name="project-details" placeholder="Tell us what you need (mowing, trimming, tree work, cleanup)..." required></textarea>
+                <button type="submit" class="cta-button">Get My Free Quote</button>
+                <p class="form-note">Submitting this form sends your request directly to VertexLandscapes.</p>
+            </form>
         </div>
         <div class="section-container">
             <div class="footer-content">
