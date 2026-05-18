@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VertexLandscapes | Premium Lawn Care in Jacksonville</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest: #1a3a2e;
+            --sage: #4a6b5c;
+            --cream: #f8f6f1;
+            --clay: #c77d58;
+            --earth: #8b7355;
+            --shadow: rgba(26, 58, 46, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Newsreader', serif;
+            background: var(--cream);
+            color: var(--forest);
+            overflow-x: hidden;
+        }
+
+        /* Grain overlay for cinematic feel */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8f6f1 0%, #e8e4d9 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 60%;
+            height: 120%;
+            background: radial-gradient(ellipse at center, rgba(74, 107, 92, 0.08) 0%, transparent 70%);
+            transform: rotate(-15deg);
+            animation: heroBackground 20s ease-in-out infinite;
+        }
+
+        @keyframes heroBackground {
+            0%, 100% { transform: rotate(-15deg) scale(1); }
+            50% { transform: rotate(-17deg) scale(1.05); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 4rem;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-text h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--forest);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-text .subheadline {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.6;
+            color: var(--sage);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            font-weight: 300;
+            font-style: italic;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+        }
+
+        .cta-container {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 3.5rem;
+            background: var(--clay);
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(199, 125, 88, 0.2);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(199, 125, 88, 0.3);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .trust-badges {
+            margin-top: 2rem;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: var(--sage);
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s backwards;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trust-badge::before {
+            content: '✓';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--forest);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.8rem;
+        }
+
+        /* Hero Visual Element */
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+        }
+
+        .visual-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--forest) 100%);
+            position: relative;
+            box-shadow: 
+                20px 20px 60px var(--shadow),
+                -10px -10px 40px rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+        }
+
+        .visual-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px);
+        }
+
+        .visual-accent {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 200px;
+            height: 200px;
+            background: var(--clay);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-10px, -10px); }
+        }
+
+        /* Social Proof Section */
+        .social-proof {
+            padding: 8rem 4rem;
+            background: var(--forest);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-proof::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -10%;
+            width: 40%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(199, 125, 88, 0.1) 0%, transparent 70%);
+            animation: socialGlow 15s ease-in-out infinite;
+        }
+
+        @keyframes socialGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            opacity: 0;
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .section-header.in-view {
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .section-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: rgba(248, 246, 241, 0.7);
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .why-us-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .why-us-item.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .why-us-item h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--cream);
+            font-weight: 400;
+        }
+
+        .why-us-item p {
+            line-height: 1.8;
+            color: rgba(248, 246, 241, 0.8);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 4rem;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem;
+            box-shadow: 0 10px 40px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--clay), var(--sage));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--forest);
+            font-weight: 400;
+        }
+
+        .service-card p {
+            line-height: 1.8;
+            color: var(--sage);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--forest);
+            color: var(--cream);
+            padding: 6rem 4rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-cta {
+            text-align: center;
+            margin-bottom: 5rem;
+            padding-bottom: 5rem;
+            border-bottom: 1px solid rgba(248, 246, 241, 0.15);
+        }
+
+        .footer-cta h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+            font-weight: 400;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            color: rgba(248, 246, 241, 0.7);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .footer-section ul li::before {
+            content: '→';
+            margin-right: 0.5rem;
+            color: var(--clay);
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(248, 246, 241, 0.15);
+            text-align: center;
+            color: rgba(248, 246, 241, 0.5);
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                padding: 6rem 2rem;
+            }
+
+            .hero-visual {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .social-proof,
+            .services,
+            footer {
+                padding: 4rem 2rem;
+            }
+
+            .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Straight Lines.<br>Clean Cuts.<br>Dependable Service.</h1>
+                <p class="subheadline">Reliable lawn maintenance, precise trimming, and safe tree work for homeowners who want a neat yard without the hassle.</p>
+                <div class="cta-container">
+                    <a href="#contact" class="cta-button">Get a Free Quote</a>
+                    <div class="trust-badges">
+                        <span class="trust-badge">Licensed & Insured</span>
+                        <span class="trust-badge">Serving Jacksonville</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-frame"></div>
+                <div class="visual-accent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="social-proof">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Why Choose VertexLandscapes?</h2>
+                <p>We're the right fit for homeowners who value precision and reliability</p>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-us-item">
+                    <h3>Precision-Focused</h3>
+                    <p>You appreciate clean edging, straight mow lines, and attention to detail. Your yard is an extension of your home, and you want it to look sharp.</p>
+                </div>
+                <div class="why-us-item">
+                    <h3>Time-Conscious</h3>
+                    <p>You'd rather spend your weekends enjoying your yard, not maintaining it. You need a service that shows up on schedule and gets the job done right.</p>
+                </div>
+                <div class="why-us-item">
+                    <h3>Safety-Minded</h3>
+                    <p>You're concerned about tree health and safety around your property. You want professionals who know when to trim and when to remove, with the right equipment and insurance.</p>
+                </div>
+                <div class="why-us-item">
+                    <h3>Value-Oriented</h3>
+                    <p>You're not looking for the cheapest option—you're looking for dependable, quality work at a fair price. You understand that good service is an investment in your property.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Our Core Services</h2>
+                <p>Comprehensive lawn care tailored to Jacksonville homeowners</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🌿</span>
+                    <h3>Lawn Mowing & Maintenance</h3>
+                    <p>Weekly or bi-weekly mowing with crisp edging and blowing. We keep your yard looking fresh and well-maintained, every single time.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">✂️</span>
+                    <h3>Trimming & Hedge Work</h3>
+                    <p>Precise trimming of shrubs, hedges, and ornamental plants. We shape your landscape to enhance curb appeal and maintain healthy growth.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🌳</span>
+                    <h3>Tree Services</h3>
+                    <p>Safe tree trimming, pruning, and removal when necessary. We assess tree health, manage overgrowth, and handle removals with care and proper equipment.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🍂</span>
+                    <h3>Seasonal Cleanup</h3>
+                    <p>Leaf removal, debris clearing, and seasonal preparation. We keep your property clean and ready for every season, protecting your investment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-cta">
+            <h2>Ready to get your yard under control?</h2>
+            <a href="#quote" class="cta-button">Get My Free Quote</a>
+        </div>
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VertexLandscapes</h3>
+                    <p style="color: rgba(248, 246, 241, 0.7); line-height: 1.8; margin-top: 1rem;">
+                        Professional lawn care and tree services for Jacksonville homeowners who demand precision and reliability.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li>Services</li>
+                        <li>About Us</li>
+                        <li>Contact</li>
+                        <li>Free Quote</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Service Areas</h3>
+                    <ul>
+                        <li>Jacksonville</li>
+                        <li>Jacksonville Beach</li>
+                        <li>Ponte Vedra</li>
+                        <li>Orange Park</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VertexLandscapes. Licensed & Insured. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animatable elements
+        document.querySelectorAll('.why-us-item, .service-card, .section-header').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add staggered delays to service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        // Add staggered delays to why-us items
+        document.querySelectorAll('.why-us-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
